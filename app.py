@@ -73,6 +73,18 @@ st.markdown(f"""
 <style>
 {tlo}
 
+[data-testid="stToolbar"] {{
+    display: none !important;
+}}
+
+[data-testid="stDecoration"] {{
+    display: none !important;
+}}
+
+[data-testid="stAppDeployButton"] {{
+    display: none !important;
+}}
+
 .block-container {{
     padding-top: 2rem;
     padding-bottom: 3rem;

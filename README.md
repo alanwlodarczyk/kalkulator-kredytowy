@@ -4,6 +4,10 @@ Aplikacja internetowa umożliwiająca obliczanie, analizowanie i porównywanie k
 
 Projekt został stworzony w Pythonie z wykorzystaniem biblioteki Streamlit. Jego celem jest praktyczne zastosowanie programowania, analizy danych oraz wizualizacji wyników.
 
+## Demo online
+
+**[Uruchom kalkulator kredytowy](https://kalkulator-kredytowy-jcyxm22pyebkrb6ztkrwcq.streamlit.app/)**
+
 ## Funkcjonalności
 
 - Obliczanie wysokości rat kredytowych.

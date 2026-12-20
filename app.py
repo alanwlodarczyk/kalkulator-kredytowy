@@ -7,8 +7,18 @@ import streamlit as st
 from main import Kredyt
 
 
-def wyswietl_animacje():
+st.set_page_config(
+    page_title="Kalkulator kredytowy",
+    page_icon="Logo.png",
+    layout="wide"
+)
 
+
+if "moj_kredyt" not in st.session_state:
+    st.session_state.moj_kredyt = None
+
+
+def wyswietl_animacje():
     sciezka_video = Path(__file__).parent / "animacja.mp4"
 
     with open(sciezka_video, "rb") as plik:
@@ -16,17 +26,6 @@ def wyswietl_animacje():
 
     st.markdown(
         f"""
-        <style>
-        [data-testid="stHeader"] {{
-            display: none;
-        }}
-
-        .block-container {{
-            padding: 0 !important;
-            max-width: none !important;
-        }}
-        </style>
-
         <div style="
             position: fixed;
             top: 0;
@@ -51,78 +50,72 @@ def wyswietl_animacje():
     )
 
 
-st.set_page_config(
-    page_title="Kalkulator kredytowy",
-    page_icon="Logo.png",
-    layout="wide"
-)
+st.markdown("""
+<style>
 
-
-if "moj_kredyt" not in st.session_state:
-    st.session_state.moj_kredyt = None
-
-
-tlo = """
 .stApp {
     background: #C29659;
 }
-"""
 
-
-st.markdown(f"""
-<style>
-{tlo}
-
-[data-testid="stToolbar"] {{
+header[data-testid="stHeader"],
+[data-testid="stHeader"] {
     display: none !important;
-}}
+    visibility: hidden !important;
+    height: 0 !important;
+    min-height: 0 !important;
+}
 
-[data-testid="stDecoration"] {{
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stAppDeployButton"],
+#MainMenu,
+footer {
     display: none !important;
-}}
+    visibility: hidden !important;
+}
 
-[data-testid="stAppDeployButton"] {{
-    display: none !important;
-}}
+[data-testid="stAppViewContainer"] > .main {
+    padding-top: 0 !important;
+}
 
-.block-container {{
+.block-container {
     padding-top: 2rem;
     padding-bottom: 3rem;
     max-width: 1400px;
-}}
+}
 
-[data-testid="stSidebar"] {{
+[data-testid="stSidebar"] {
     background-color: #FFFFFF;
     border-right: 1px solid #E0E0E0;
-}}
+}
 
 h1, h2, h3, h4, p, label,
 [data-testid="stCaptionContainer"],
-[data-testid="stMarkdownContainer"] {{
+[data-testid="stMarkdownContainer"] {
     color: #111111 !important;
-}}
+}
 
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] p,
-[data-testid="stSidebar"] label {{
+[data-testid="stSidebar"] label {
     color: #111111 !important;
-}}
+}
 
-[data-testid="stMetric"] {{
+[data-testid="stMetric"] {
     background-color: #F7F3ED;
     border: 1px solid #A77D46;
     border-radius: 14px;
     padding: 18px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-}}
+}
 
 [data-testid="stMetricLabel"],
 [data-testid="stMetricValue"],
-[data-testid="stMetricDelta"] {{
+[data-testid="stMetricDelta"] {
     color: #111111 !important;
-}}
+}
 
-[data-testid="stSidebar"] .stButton > button {{
+[data-testid="stSidebar"] .stButton > button {
     background-color: #111111 !important;
     color: #FFFFFF !important;
     border: none !important;
@@ -130,141 +123,141 @@ h1, h2, h3, h4, p, label,
     padding: 0.65rem 1rem;
     font-weight: 600;
     box-shadow: none !important;
-}}
+}
 
-[data-testid="stSidebar"] .stButton > button p {{
+[data-testid="stSidebar"] .stButton > button p {
     color: #FFFFFF !important;
-}}
+}
 
-[data-testid="stSidebar"] .stButton > button:hover {{
+[data-testid="stSidebar"] .stButton > button:hover {
     background-color: #333333 !important;
     color: #FFFFFF !important;
-}}
+}
 
-[data-testid="stSidebar"] .stNumberInputContainer {{
+[data-testid="stSidebar"] .stNumberInputContainer {
     background-color: #C29659 !important;
     border: 1px solid #A77D46 !important;
     border-radius: 9px !important;
     box-shadow: none !important;
     overflow: hidden !important;
-}}
+}
 
-[data-testid="stSidebar"] input[data-testid="stNumberInputField"] {{
+[data-testid="stSidebar"] input[data-testid="stNumberInputField"] {
     background-color: #C29659 !important;
     color: #111111 !important;
     -webkit-text-fill-color: #111111 !important;
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
-}}
+}
 
 [data-testid="stSidebar"] input[data-testid="stNumberInputField"]:focus,
-[data-testid="stSidebar"] input[data-testid="stNumberInputField"]:focus-visible {{
+[data-testid="stSidebar"] input[data-testid="stNumberInputField"]:focus-visible {
     background-color: #C29659 !important;
     color: #111111 !important;
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
-}}
+}
 
 [data-testid="stSidebar"] .stNumberInputContainer button,
 [data-testid="stSidebar"] .stNumberInputContainer button:hover,
 [data-testid="stSidebar"] .stNumberInputContainer button:focus,
 [data-testid="stSidebar"] .stNumberInputContainer button:focus-visible,
-[data-testid="stSidebar"] .stNumberInputContainer button:active {{
+[data-testid="stSidebar"] .stNumberInputContainer button:active {
     background: #C29659 !important;
     background-color: #C29659 !important;
     color: #111111 !important;
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
-}}
+}
 
-[data-testid="stSidebar"] .stNumberInputContainer button svg {{
+[data-testid="stSidebar"] .stNumberInputContainer button svg {
     color: #111111 !important;
     fill: #111111 !important;
-}}
+}
 
 [data-testid="stSidebar"] .stNumberInputContainer button span,
-[data-testid="stSidebar"] .stNumberInputContainer button div {{
+[data-testid="stSidebar"] .stNumberInputContainer button div {
     color: #111111 !important;
     background: transparent !important;
-}}
+}
 
-.stButton > button {{
+.stButton > button {
     background-color: #111111 !important;
     color: #FFFFFF !important;
     border: none !important;
     border-radius: 9px;
     font-weight: 600;
     transition: 0.2s;
-}}
+}
 
-.stButton > button p {{
+.stButton > button p {
     color: #FFFFFF !important;
-}}
+}
 
-.stButton > button:hover {{
+.stButton > button:hover {
     background-color: #333333 !important;
     color: #FFFFFF !important;
-}}
+}
 
-.stDownloadButton > button {{
+.stDownloadButton > button {
     background-color: #111111 !important;
     color: #FFFFFF !important;
     border: none !important;
     border-radius: 9px;
     font-weight: 600;
-}}
+}
 
-.stDownloadButton > button p {{
+.stDownloadButton > button p {
     color: #FFFFFF !important;
-}}
+}
 
-[data-testid="stDataFrame"] {{
+[data-testid="stDataFrame"] {
     background-color: #F7F3ED;
     border: 1px solid #A77D46;
     border-radius: 10px;
     overflow: hidden;
-}}
+}
 
-[data-testid="stSelectbox"] {{
+[data-testid="stSelectbox"] {
     background-color: transparent !important;
-}}
+}
 
-[data-testid="stSelectbox"] label {{
+[data-testid="stSelectbox"] label {
     background-color: transparent !important;
     color: #111111 !important;
-}}
+}
 
-[data-testid="stSelectbox"] div[data-baseweb="select"] > div {{
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
     background-color: #111111 !important;
     border: 1px solid #111111 !important;
     border-radius: 9px !important;
-}}
+}
 
-[data-testid="stSelectbox"] div[data-baseweb="select"] * {{
+[data-testid="stSelectbox"] div[data-baseweb="select"] * {
     color: #FFFFFF !important;
-}}
+}
 
-[data-testid="stSelectbox"] svg {{
+[data-testid="stSelectbox"] svg {
     fill: #FFFFFF !important;
     color: #FFFFFF !important;
-}}
+}
 
-[data-baseweb="popover"] [role="option"] {{
+[data-baseweb="popover"] [role="option"] {
     background-color: #111111 !important;
     color: #FFFFFF !important;
-}}
+}
 
-[data-baseweb="popover"] [role="option"]:hover {{
+[data-baseweb="popover"] [role="option"]:hover {
     background-color: #333333 !important;
     color: #FFFFFF !important;
-}}
+}
 
-hr {{
+hr {
     border-color: #A77D46;
-}}
+}
 
 </style>
 """, unsafe_allow_html=True)
@@ -316,13 +309,18 @@ if oblicz:
 
 if st.session_state.moj_kredyt is not None:
 
-    if st.button("← Wróć do strony głównej"):
-        st.session_state.moj_kredyt = None
-        st.rerun()
-
     moj_kredyt = st.session_state.moj_kredyt
 
-    st.title("Kalkulator kredytowy")
+    kol1, kol2 = st.columns([5, 1])
+
+    with kol1:
+        st.title("Kalkulator kredytowy")
+
+    with kol2:
+        if st.button("← Strona główna", use_container_width=True):
+            st.session_state.moj_kredyt = None
+            st.rerun()
+
     st.caption("ANALIZA FINANSOWA / KALKULATOR RAT")
 
     st.write(

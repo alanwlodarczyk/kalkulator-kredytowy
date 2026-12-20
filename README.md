@@ -54,7 +54,7 @@ Projekt został stworzony w Pythonie z wykorzystaniem biblioteki Streamlit. Jego
 ![Struktura rat](screenshots/Struktura-rat.png)
 
 ### Harmonogram spłat
-![Harmonogram spłat](screenshots/Harmonogram-splat.png)
+![Harmonogram spłat](screenshots/harmonogram-splat.png)
 
 ## Autor
 
